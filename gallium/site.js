@@ -20,7 +20,8 @@ function wear(name, save=true){
   S.setProperty('--ui', k.font==='System'?'system-ui':`"${k.font}"`); S.setProperty('--mainText', light(k.c.buttonPrimary)>.56?'#101114':'#ffffff'); S.colorScheme = bright?'light':'dark'; root.dataset.skin = k.name;
   metal.ground = rgb(k.c.canvas); metal.dark = bright?0:1; metal.lampA = rgb(k.c.portIn); metal.lampB = rgb(k.c.portOut); metal.ink = k.c.textSecondary; metal.wake(400); toy?.skin(k);
   $$('[data-skin]',$('#mode')).forEach(b => b.setAttribute('aria-pressed', b.dataset.skin===k.name)); $$('#skins button').forEach(b => b.setAttribute('aria-pressed', b.dataset.skin===k.name)); $('#skinname').textContent = k.name;
-  const i = new Image(); i.alt = `Gallium in the ${k.name} skin`; i.src = `img/skin-${k.name.toLowerCase()}.jpg`; i.decode().catch(() => {}).then(() => { $('#shot').append(i); while($('#shot').children.length>1) $('#shot').firstChild.remove(); });
+  for(const [box,file,alt] of [['#shot','skin',`Gallium in the ${k.name} skin`],['#pedals','board','Drive, Guitar Amp and Tape Delay in a row on the board, with their knobs']]){
+    const i = new Image(); i.alt = alt; i.src = `img/${file}-${k.name.toLowerCase()}.jpg`; i.decode().catch(() => {}).then(() => { $(box).append(i); while($(box).children.length>1) $(box).firstChild.remove(); }); }
   if(save) try { localStorage.setItem('gallium-skin', k.name); } catch {} }
 $('#skins').innerHTML = SKINS.map(k => `<li><button type="button" data-skin="${k.name}" aria-pressed="false" style="background:${k.c.canvas};color:${k.c.text}"><svg viewBox="0 0 120 60" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M40 14C62 14 62 30 84 30" fill="none" stroke="${k.c.cableLoud}" stroke-width="2"/><rect x="22" y="7" width="19" height="14" rx="${Math.min(4,k.s.nodeCorner/3)}" fill="${k.c.nodeBody}" stroke="${k.c.nodeBorder}"/><rect x="84" y="21" width="22" height="20" rx="${Math.min(4,k.s.nodeCorner/3)}" fill="${k.c.nodeBody}" stroke="${k.c.nodeBorder}"/><circle cx="41" cy="14" r="2.6" fill="${k.c.portOut}"/><circle cx="84" cy="30" r="2.6" fill="${k.c.portIn}"/></svg><span>${k.name}</span></button></li>`).join('');
 for(const g of ['#skins','#mode']) $(g).addEventListener('click', e => { const b = e.target.closest('button'); if(b) wear(b.dataset.skin); });
@@ -96,7 +97,7 @@ new MutationObserver(() => { const h = hostTheme(); if(h) wear(h,false); }).obse
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => { let s = null; try { s = localStorage.getItem('gallium-skin'); } catch {} if(!s) wear(e.matches?'Light':'Dark',false); });
 const pointer = { x:-999, y:-999, down:false, hover:matchMedia('(hover:hover)').matches, over:false }, falling = [], beads = [];
 if(!still) word.l.forEach(q => q.heat = 1);   // it arrives liquid, and sets
-const NODES = ['#film','#n-hear','#n-rewire','#n-read','#n-dress',['#n-who','#n-me'],'#n-get'].map(q => Array.isArray(q)?q:[q,q]);
+const NODES = ['#film','#n-hear','#n-rewire','#n-through','#n-read','#n-dress',['#n-who','#n-me'],'#n-get'].map(q => Array.isArray(q)?q:[q,q]);
 const trunk = { p:[], len:0, w:13 };
 function place(){
   const vw = root.clientWidth, h1 = $('#lump h1'), lump = $('#lump').getBoundingClientRect(), W = lump.width, cap = WORD.cap*W/WORD.width; h1.style.height = Math.round(cap+6)+'px'; word.layout(lump.left, $('#lump').getBoundingClientRect().top+scrollY+cap+2, W);

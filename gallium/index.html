@@ -65,7 +65,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--a
 </style>
 <div class="tools">
   <a class="logo" href="#top"><svg viewBox="14 14 96 96" aria-hidden="true"><path d="M41 41C75 41 43 78 78 78" fill="none" stroke="var(--textSecondary)" stroke-width="8.5"/><circle cx="31" cy="31" r="11.5" fill="none" stroke="#f0a030" stroke-width="9.5"/><circle cx="87" cy="87" r="17" fill="#4fa3e0"/></svg>Gallium</a>
-  <nav aria-label="Sections"><a href="#hear">Sounds</a><a href="#rewire">Rewire</a><a href="#read">Patches</a><a href="#dress">Skins</a><a href="#who">About</a></nav>
+  <nav aria-label="Sections"><a href="#hear">Sounds</a><a href="#rewire">Rewire</a><a href="#through">Effects</a><a href="#read">Patches</a><a href="#dress">Skins</a><a href="#who">About</a></nav>
   <div class="seg" id="mode" role="group" aria-label="Theme"><button type="button" data-skin="Light" aria-pressed="false">Light</button><button type="button" data-skin="Dark" aria-pressed="true">Dark</button></div>
   <a class="btn main" href="#get">Download</a>
 </div>
@@ -132,7 +132,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <p class="lead">A small synth with five nodes, working right here. Press play, then drag from an output on the right of one node to an input on the left of another. Pull a cable off its input to unplug it.</p>
   <div class="node" style="--cat:var(--process)" id="n-rewire"><div class="bar">Five nodes<button type="button" class="btn main" id="power" aria-pressed="false" style="min-height:34px;padding:5px 18px;font-size:14px">Play</button></div><div class="board" id="board"></div><i class="jack"></i><i class="jack o"></i></div>
   <p class="now" id="now" aria-live="polite"></p>
-  <p>This one's a toy. The real thing adds envelopes, samplers, an arpeggiator, math, random, tempo-synced delays, polyphony and MIDI, and lets you fold any part of a patch into a node of your own.</p>
+  <p>This one's a toy. The real thing adds envelopes, samplers, an arpeggiator, distortion, math, random, tempo-synced delays, polyphony and MIDI, and lets you fold any part of a patch into a node of your own.</p>
+</div></section>
+
+<style>
+.pedals{position:relative;aspect-ratio:1456/490;background:var(--canvas);overflow:hidden;border-radius:0 0 max(0px,calc(var(--nr) - 1px)) max(0px,calc(var(--nr) - 1px))}.pedals img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49.5% 50%}
+@media(max-width:820px){.pedals{aspect-ratio:auto;height:min(330px,72vw)}.pedals img{object-position:47% 50%}}
+</style>
+<section id="through"><div class="in">
+  <h2>Play through it</h2>
+  <p class="lead">Gallium FX is Gallium as an effect. Put it on a track, or plug in a guitar, and line up effects like pedals. There are 12, up to a whole guitar amp, and each one opens so you can see how it's made and change it.</p>
+  <div class="node" style="--cat:var(--process)" id="n-through"><div class="bar">The board</div><div class="pedals" id="pedals"></div><i class="jack"></i><i class="jack o"></i></div>
 </div></section>
 
 <style>
@@ -176,7 +186,7 @@ pre{margin:0;padding:20px 22px 24px;overflow-x:auto;font:400 13px/1.72 "Martian 
   <div class="about" style="margin-top:40px">
     <div class="node" style="--cat:var(--io)" id="n-who"><div class="bar">Patches</div><div class="pad">
       <h3>27 instruments, including</h3><ul class="names" id="names"></ul>
-      <h3>5 effects and 9 tutorials</h3><p>Reverb, ping-pong delay, flanger, bit crusher and a vocoder, for the effect version. The tutorials are patches with notes written on them, from a single oscillator to an arpeggiator you draw yourself.</p>
+      <h3>6 effects and 9 tutorials</h3><p>A guitar rig, reverb, ping-pong delay, flanger, bit crusher and a vocoder, for the effect version. The tutorials are patches with notes written on them, from a single oscillator to an arpeggiator you draw yourself.</p>
 </div><i class="jack"></i></div>
     <div class="col"><div class="node" style="--cat:var(--display2)" id="n-me"><div class="bar">Comment</div><div class="pad">
       <h3 style="font-size:24px">I'm Adam Ullmann. I made this.</h3>
