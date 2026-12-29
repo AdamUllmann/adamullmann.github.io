@@ -49,7 +49,7 @@ function progress(){ if(!playing?.src) return; const k = (sound.ctx.currentTime-
 $('video').addEventListener('play', () => { stopTrack(); toy.stop(); }); $('#play').addEventListener('click', () => { $('#film').scrollIntoView({block:'center',behavior:still?'auto':'smooth'}); $('video').play().catch(() => {}); });
 
 // ---- names, and a patch as text ----
-$('#names').innerHTML = ['80s FM Piano','Acid Line','Aurora Pad','Boom 808','Cathedral Choir','Chainsaw','Circuit Drums','Crystal Bells','Dark Matter','Drum Kit','Gallium Bloom','Hyper Supersaw','Kalimba','Ladder Bass','Meltdown','Neon Pluck','Nylon Pluck','One Key Song','Steelworks','Suitcase Keys','Synth Brass','Tape Flute','Tearing Growl','Tine Keys','Tonewheel Organ','Velvet Strings'].map(n => `<li>${n}</li>`).join('');
+$('#names').innerHTML = ['80s FM Piano','Acid Line','Aurora Pad','Boom 808','Cathedral Choir','Chainsaw','Circuit Drums','Crystal Bells','Dark Matter','Drum Kit','FM Growl','Gallium Bloom','Hyper Supersaw','Kalimba','Ladder Bass','Meltdown','Neon Pluck','Nylon Pluck','One Key Song','Resampled Growl','Singer','Steelworks','Suitcase Keys','Synth Brass','Tape Flute','Tearing Growl','Tine Keys','Tonewheel Organ','Velvet Strings'].map(n => `<li>${n}</li>`).join('');
 const patch = `{
  "format": "gallium-project", "version": 4,
  "name": "Four nodes",

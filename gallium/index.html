@@ -108,7 +108,7 @@ section{padding:190px 0 0}@media(max-width:900px){section{padding-top:140px}}
 </style>
 <section id="hear"><div class="in">
   <h2>Hear it</h2>
-  <p class="lead">Eight of the 27 instruments that come with it, recorded straight out of the plugin. Only the loudness has been evened out.</p>
+  <p class="lead">Eight of the 30 instruments that come with it, recorded straight out of the plugin. Only the loudness has been evened out.</p>
   <div class="node" style="--cat:var(--source)" id="n-hear"><div class="bar">Sounds</div><ul class="tracks" id="tracks"></ul><i class="jack"></i><i class="jack o"></i></div>
 </div></section>
 
@@ -132,7 +132,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <p class="lead">A small synth with five nodes, working right here. Press play, then drag from an output on the right of one node to an input on the left of another. Pull a cable off its input to unplug it.</p>
   <div class="node" style="--cat:var(--process)" id="n-rewire"><div class="bar">Five nodes<button type="button" class="btn main" id="power" aria-pressed="false" style="min-height:34px;padding:5px 18px;font-size:14px">Play</button></div><div class="board" id="board"></div><i class="jack"></i><i class="jack o"></i></div>
   <p class="now" id="now" aria-live="polite"></p>
-  <p>This one's a toy. The real thing adds envelopes, samplers, an arpeggiator, distortion, math, random, tempo-synced delays, polyphony and MIDI, and lets you fold any part of a patch into a node of your own.</p>
+  <p>This one's a toy. The real thing adds envelopes, samplers, FM, an arpeggiator, distortion, math, random, tempo-synced delays, polyphony and MIDI, and lets you fold any part of a patch into a node of your own.</p>
 </div></section>
 
 <style>
@@ -141,7 +141,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </style>
 <section id="through"><div class="in">
   <h2>Play through it</h2>
-  <p class="lead">Gallium FX is Gallium as an effect. Put it on a track, or plug in a guitar, and line up effects like pedals. There are 12, up to a whole guitar amp, and each one opens so you can see how it's made and change it.</p>
+  <p class="lead">Gallium FX is Gallium as an effect. Put it on a track, or plug in a guitar, and line up effects like pedals. There are 13, from pitch correction to a whole guitar amp, and each one opens so you can see how it's made and change it.</p>
   <div class="node" style="--cat:var(--process)" id="n-through"><div class="bar">The board</div><div class="pedals" id="pedals"></div><i class="jack"></i><i class="jack o"></i></div>
 </div></section>
 
@@ -185,8 +185,8 @@ pre{margin:0;padding:20px 22px 24px;overflow-x:auto;font:400 13px/1.72 "Martian 
   <h2>What's in it, and who made it</h2>
   <div class="about" style="margin-top:40px">
     <div class="node" style="--cat:var(--io)" id="n-who"><div class="bar">Patches</div><div class="pad">
-      <h3>27 instruments, including</h3><ul class="names" id="names"></ul>
-      <h3>6 effects and 9 tutorials</h3><p>A guitar rig, reverb, ping-pong delay, flanger, bit crusher and a vocoder, for the effect version. The tutorials are patches with notes written on them, from a single oscillator to an arpeggiator you draw yourself.</p>
+      <h3>30 instruments, including</h3><ul class="names" id="names"></ul>
+      <h3>7 effects and 11 tutorials</h3><p>A guitar rig, pitch correction, reverb, ping-pong delay, flanger, bit crusher and a vocoder, for the effect version. The tutorials are patches with notes written on them, from a single oscillator to a synth that plays along with your drums.</p>
 </div><i class="jack"></i></div>
     <div class="col"><div class="node" style="--cat:var(--display2)" id="n-me"><div class="bar">Comment</div><div class="pad">
       <h3 style="font-size:24px">I'm Adam Ullmann. I made this.</h3>
@@ -194,6 +194,7 @@ pre{margin:0;padding:20px 22px 24px;overflow-x:auto;font:400 13px/1.72 "Martian 
       <p>Every change is tested automatically: that patches still sound the same, that they save and reopen correctly on Windows, macOS and Linux, and that the audio stays real-time safe. It also has to pass pluginval at its strictest level.</p>
       <p>If something breaks, <a href="https://github.com/AdamUllmann/Gallium/issues">tell me</a> and I'll fix it.</p></div><i class="jack o"></i></div>
       <div class="node" style="--cat:var(--utility)"><div class="bar">Details</div><div class="pad">
+      <h3>It can record itself</h3><p>Right-click any sound in a patch to record it and play the recording instead: slower, backwards, or through more nodes and round again. Or just play, and press Keep that when something good goes by.</p>
       <h3>At home in a DAW</h3><p>VST3 and standalone everywhere, plus AU on the Mac. Up to 16 macros per patch can be automated, and oscillators and delays can follow your tempo.</p>
       <h3>Exact</h3><p>Notes start on the right sample, feedback loops are exactly as long as their delay, and a patch sounds the same at any buffer size.</p></div></div></div>
   </div>
